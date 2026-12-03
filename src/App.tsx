@@ -4,7 +4,7 @@ function App() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__content">
           <p className="eyebrow">个人主页</p>
-          <h1 id="hero-title">示例同学</h1>
+          <h1 id="hero-title">准时到站</h1>
           <p className="hero__intro">正在学习 AI 协作开发。</p>
           <a className="button" href="#projects">
             查看项目
