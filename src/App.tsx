@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ParticleField from "./ParticleField";
 
 const sections = [
   { id: "home", label: "首屏" },
@@ -134,6 +135,7 @@ function App() {
 
   return (
     <>
+      <ParticleField activeSection={activeSection} />
       <nav className="section-dots" aria-label="页面板块导航">
         {sections.map((section, index) => (
           <button
@@ -153,7 +155,7 @@ function App() {
 
       <main>
         <section
-          className="hero"
+          className={`hero${activeSection === 0 ? " is-active" : ""}`}
           id="home"
           ref={(element) => {
             sectionRefs.current.home = element;
@@ -178,15 +180,17 @@ function App() {
             查看项目
           </a>
         </div>
-        <div className="hero__mark" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
+        <div
+          className="hero__mark"
+          data-particle-art="home"
+          aria-hidden="true"
+        />
         </section>
 
         <section
-          className="story-section story-section--education"
+          className={`story-section story-section--education${
+            activeSection === 1 ? " is-active" : ""
+          }`}
           id="education"
           ref={(element) => {
             sectionRefs.current.education = element;
@@ -195,14 +199,9 @@ function App() {
         >
         <div
           className="story-art story-art--education"
+          data-particle-art="education"
           aria-hidden="true"
-        >
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+        />
         <div className="story-section__content">
           <div className="section-heading">
             <p className="eyebrow">&nbsp;</p>
@@ -225,7 +224,9 @@ function App() {
         </section>
 
         <section
-          className="story-section story-section--work"
+          className={`story-section story-section--work${
+            activeSection === 2 ? " is-active" : ""
+          }`}
           id="work"
           ref={(element) => {
             sectionRefs.current.work = element;
@@ -249,17 +250,17 @@ function App() {
             </article>
           </div>
         </div>
-        <div className="story-art story-art--work" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+        <div
+          className="story-art story-art--work"
+          data-particle-art="work"
+          aria-hidden="true"
+        />
         </section>
 
         <section
-          className="story-section story-section--projects projects"
+          className={`story-section story-section--projects projects${
+            activeSection === 3 ? " is-active" : ""
+          }`}
           id="projects"
           ref={(element) => {
             sectionRefs.current.projects = element;
@@ -268,14 +269,9 @@ function App() {
         >
         <div
           className="story-art story-art--projects"
+          data-particle-art="projects"
           aria-hidden="true"
-        >
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+        />
         <div className="story-section__content">
           <div className="section-heading">
             <p className="eyebrow">&nbsp;</p>
