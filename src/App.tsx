@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import MemoryGame from "./MemoryGame";
 import ParticleField from "./ParticleField";
 
 const sections = [
@@ -6,6 +7,7 @@ const sections = [
   { id: "education", label: "教育经历" },
   { id: "work", label: "工作经历" },
   { id: "projects", label: "项目与开源" },
+  { id: "memory", label: "记忆翻牌" },
 ] as const;
 
 type SectionId = (typeof sections)[number]["id"];
@@ -18,6 +20,7 @@ function App() {
     education: null,
     work: null,
     projects: null,
+    memory: null,
   });
   const wheelLocked = useRef(false);
   const wheelUnlockTimer = useRef<number | null>(null);
@@ -305,6 +308,44 @@ function App() {
             </article>
           </div>
         </div>
+        </section>
+
+        <section
+          className={`story-section memory-section${
+            activeSection === 4 ? " is-active" : ""
+          }`}
+          id="memory"
+          ref={(element) => {
+            sectionRefs.current.memory = element;
+          }}
+          aria-labelledby="memory-title"
+        >
+          <div
+            className="memory-star-anchor"
+            data-particle-art="memory"
+            aria-hidden="true"
+          />
+          <div className="memory-section__intro">
+            <div className="section-heading">
+              <p className="eyebrow">互动小游戏</p>
+              <h2 id="memory-title">记忆翻牌</h2>
+            </div>
+            <p className="memory-section__description">
+              从一张照片中寻找相同的切片。控制回合和用时，用尽可能少的翻牌揭开完整画面。
+            </p>
+            <div className="memory-section__legend" aria-label="评级标准">
+              <span>优秀 · 大图</span>
+              <span>一般 · 80%</span>
+              <span>差劲 · 50%</span>
+            </div>
+          </div>
+          <MemoryGame />
+          <div className="memory-mobile-notice" role="status">
+            <strong>移动端暂不支持翻牌游戏</strong>
+            <p>
+              当前设备屏幕较小，翻牌游戏暂不支持移动端或小尺寸窗口。请使用桌面端访问。
+            </p>
+          </div>
         </section>
       </main>
     </>

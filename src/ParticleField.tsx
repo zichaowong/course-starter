@@ -62,6 +62,7 @@ const artSelectors = [
   '[data-particle-art="education"]',
   '[data-particle-art="work"]',
   '[data-particle-art="projects"]',
+  '[data-particle-art="memory"]',
 ] as const;
 
 const clamp = (value: number, min: number, max: number) =>
@@ -248,6 +249,30 @@ const roundedRect = (
   };
 };
 
+const starOutline = (
+  outerRadius: number,
+  innerRadius: number,
+): VectorPrimitive[] => {
+  const points = Array.from({ length: 10 }, (_, index) => {
+    const radius = index % 2 === 0 ? outerRadius : innerRadius;
+    const angle = -Math.PI / 2 + (index * Math.PI) / 5;
+
+    return {
+      x: Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius,
+    };
+  });
+
+  return points.map((point, index) => {
+    const nextPoint = points[(index + 1) % points.length];
+
+    return {
+      weight: 10,
+      sample: line(point.x, point.y, nextPoint.x, nextPoint.y),
+    };
+  });
+};
+
 const shapeTemplates: Record<number, VectorPrimitive[]> = {
   0: [
     { weight: 22, sample: ellipse(0, 0, 0.44, 0.44) },
@@ -315,6 +340,7 @@ const shapeTemplates: Record<number, VectorPrimitive[]> = {
     { weight: 4, sample: line(0.1, 0.19, 0.025, 0.06) },
     { weight: 2, sample: ellipse(0.34, -0.31, 0.028, 0.028) },
   ],
+  4: starOutline(0.46, 0.19),
 };
 
 const sampleShape = (section: number, count: number): Point[] => {
@@ -361,6 +387,14 @@ const getFallbackAnchor = (
   height: number,
   section: number,
 ): AnchorMetrics => {
+  if (section === 4) {
+    return {
+      centerX: width / 2 - 470,
+      centerY: height / 2,
+      size: Math.min(width, height) * 0.72,
+    };
+  }
+
   const desktop = width >= 900;
   const artOnRight = section === 0 || section === 2;
 
@@ -434,6 +468,14 @@ function ParticleField({ activeSection }: ParticleFieldProps) {
     };
 
     const getAnchorMetrics = (section: number): AnchorMetrics => {
+      if (section === 4) {
+        return {
+          centerX: width / 2 - 470,
+          centerY: height / 2,
+          size: Math.min(width, height) * 0.72,
+        };
+      }
+
       const element = artElements[section];
       const bounds = element?.getBoundingClientRect();
       const isHome = section === 0;
