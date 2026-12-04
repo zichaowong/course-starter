@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="在 60 秒内躲避障碍并收集能量核心。"
+    />
+    <title>60 秒躲避与收集</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas
+      id="ambientField"
+      class="ambient-field"
+      aria-hidden="true"
+    ></canvas>
+    <div class="ambient-wash" aria-hidden="true"></div>
+
+    <main class="game-layout">
+      <aside class="brand-rail" aria-labelledby="game-title">
+        <div class="brand-rail__copy">
+          <p class="eyebrow">60 秒生存挑战</p>
+          <h1 id="game-title">躲避与收集</h1>
+          <p class="brand-rail__description">
+            穿过紫色障碍，回收青色能量核心。保持清醒，撑过最后一秒。
+          </p>
+        </div>
+        <div
+          class="ambient-emblem-anchor"
+          aria-hidden="true"
+        ></div>
+      </aside>
+
+      <section id="gameStage" class="game-stage" data-state="menu">
+        <div id="menuState" class="stage-state menu-state">
+          <div class="stage-heading">
+            <p class="eyebrow">任务简报</p>
+            <h2>穿越 60 秒</h2>
+            <p>
+              避开紫色六边形障碍，接触青色核心即可得分。生命归零或倒计时结束，任务立即结算。
+            </p>
+          </div>
+
+          <div class="mission-grid">
+            <div class="mission-item">
+              <span>移动</span>
+              <strong>方向键 / WASD</strong>
+            </div>
+            <div class="mission-item">
+              <span>生命</span>
+              <strong>3</strong>
+            </div>
+            <div class="mission-item">
+              <span>时限</span>
+              <strong>60 秒</strong>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="startButton" class="primary-button" type="button">
+              开始挑战
+            </button>
+            <span class="keyboard-note">使用键盘控制</span>
+          </div>
+        </div>
+
+        <div id="playState" class="stage-state play-state" hidden>
+          <div class="game-hud" aria-label="游戏状态">
+            <div class="hud-stat">
+              <span>时间</span>
+              <strong id="timeValue">60.0</strong>
+            </div>
+            <div class="hud-stat">
+              <span>得分</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span>生命</span>
+              <strong id="livesValue">3</strong>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas
+              id="gameCanvas"
+              width="960"
+              height="600"
+              tabindex="0"
+              aria-label="60 秒躲避与收集游戏画面"
+            ></canvas>
+            <div id="damageFlash" class="damage-flash" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div
+          id="resultState"
+          class="stage-state result-state"
+          role="status"
+          hidden
+        >
+          <p class="eyebrow">挑战结束</p>
+          <h2 id="resultTitle">时间到</h2>
+          <p id="resultSummary" class="result-summary"></p>
+          <div class="result-stats">
+            <div>
+              <span>最终得分</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div>
+              <span>生存时间</span>
+              <strong id="survivalTime">60.0s</strong>
+            </div>
+          </div>
+          <button id="restartButton" class="primary-button" type="button">
+            再试一次
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./ambient.js" defer></script>
+    <script src="./game.js" defer></script>
+  </body>
+</html>
